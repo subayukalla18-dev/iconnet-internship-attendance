@@ -94,6 +94,18 @@ function Attendance() {
             : item.checkOut
               ? formatTime(item.checkOut)
               : "Belum checkout",
+
+        JamKerja:
+          item.checkIn && item.checkOut
+            ? (
+                (new Date(item.checkOut) - new Date(item.checkIn)) /
+                (1000 * 60 * 60)
+              ).toFixed(2) + " Jam"
+            : "-",
+
+        Aktivitas: item.activity || "-",
+        Keterangan: item.reason || "-",
+
         Status: item.status,
       }));
 
@@ -117,11 +129,14 @@ function Attendance() {
 
       // 🔥 AUTO WIDTH (LEBIH PROPORSIONAL)
       worksheet["!cols"] = [
-        { wch: 25 }, // Nama
-        { wch: 18 }, // Tanggal
-        { wch: 12 }, // CheckIn
-        { wch: 18 }, // CheckOut
-        { wch: 15 }, // Status
+        { wch: 25 },
+        { wch: 18 },
+        { wch: 12 },
+        { wch: 18 },
+        { wch: 15 },
+        { wch: 50 },
+        { wch: 30 },
+        { wch: 15 },
       ];
 
       const workbook = XLSX.utils.book_new();
@@ -199,6 +214,9 @@ function Attendance() {
                 <th>Date</th>
                 <th>Check In</th>
                 <th>Check Out</th>
+                <th>Jam Kerja</th>
+                <th>Aktivitas</th>
+                <th>Keterangan</th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -206,7 +224,7 @@ function Attendance() {
             <tbody>
               {paginatedData.length === 0 ? (
                 <tr>
-                  <td colSpan="5" className="text-center p-4 text-gray-400">
+                  <td colSpan="8" className="text-center p-4 text-gray-400">
                     No attendance data
                   </td>
                 </tr>
@@ -235,6 +253,21 @@ function Attendance() {
                         </span>
                       )}
                     </td>
+
+                    <td>
+                      {item.checkIn && item.checkOut
+                        ? (
+                            (new Date(item.checkOut) - new Date(item.checkIn)) /
+                            (1000 * 60 * 60)
+                          ).toFixed(2) + " Jam"
+                        : "-"}
+                    </td>
+
+                    <td className="max-w-xs">
+                      <div className="truncate">{item.activity || "-"}</div>
+                    </td>
+
+                    <td>{item.reason || "-"}</td>
 
                     <td>
                       <span

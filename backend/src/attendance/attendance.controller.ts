@@ -16,6 +16,7 @@ import { JwtAuthGuard } from '../auth/jwt.guard';
 import { AttendanceService } from './attendance.service';
 import { GetUser } from '../auth/get-user.decorator';
 import { CheckInDto } from './dto/checkin.dto';
+import { CheckoutDto } from './dto/checkout.dto';
 import { Role } from '@prisma/client';
 import { FileInterceptor } from '@nestjs/platform-express';
 
@@ -25,7 +26,7 @@ import { extname } from 'path';
 
 @Controller('attendance')
 export class AttendanceController {
-  constructor(private attendanceService: AttendanceService) {}
+  constructor(private attendanceService: AttendanceService) { }
 
   // =========================
   // 🔥 HELPER: VALIDASI ADMIN
@@ -105,10 +106,19 @@ export class AttendanceController {
       }),
     }),
   )
-  checkOut(@GetUser('id') userId: number, @UploadedFile() file: any) {
+  checkOut(
+    @GetUser('id') userId: number,
+    @UploadedFile() file: any,
+    @Body() body: CheckoutDto,
+  ) {
     const photoPath = file ? `/uploads/${file.filename}` : null;
 
-    return this.attendanceService.checkOut(userId, photoPath);
+    return this.attendanceService.checkOut(
+      userId,
+      photoPath,
+      body.activity,
+      body.reason,
+    );
   }
 
   // =========================

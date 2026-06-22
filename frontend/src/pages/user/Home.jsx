@@ -316,9 +316,9 @@ function Home() {
 
                   <span
                     className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                      item.status === "PRESENT"
+                      item.status === "HADIR"
                         ? "bg-green-100 text-green-700"
-                        : item.status === "LATE"
+                        : item.status === "TELAT"
                           ? "bg-yellow-100 text-yellow-700"
                           : "bg-red-100 text-red-700"
                     }`}
@@ -340,6 +340,16 @@ function Home() {
                     <p className="font-semibold">{formatTime(item.checkOut)}</p>
                   </div>
                 </div>
+
+                <div className="mt-3 border-t pt-3">
+                  <p className="text-xs text-gray-500">Aktivitas</p>
+
+                  <p className="font-medium">{item.activity || "-"}</p>
+
+                  <p className="text-xs text-gray-500 mt-2">Keterangan</p>
+
+                  <p className="font-medium">{item.reason || "-"}</p>
+                </div>
               </div>
             ))
           ) : (
@@ -357,6 +367,9 @@ function Home() {
                 <th className="py-4 px-6 text-left">Date</th>
                 <th className="py-4 px-6 text-left">Check In</th>
                 <th className="py-4 px-6 text-left">Check Out</th>
+                <th className="py-4 px-6 text-left">Work Hours</th>
+                <th className="py-4 px-6 text-left">Activity</th>
+                <th className="py-4 px-6 text-left">Reason</th>
                 <th className="py-4 px-6 text-left">Status</th>
               </tr>
             </thead>
@@ -374,12 +387,28 @@ function Home() {
 
                     <td className="py-4 px-6">{formatTime(item.checkOut)}</td>
 
+                    <td className="py-4 px-6 font-semibold text-blue-600">
+                      {item.checkOut
+                        ? (
+                            (new Date(item.checkOut) - new Date(item.checkIn)) /
+                            (1000 * 60 * 60)
+                          ).toFixed(2)
+                        : 0}{" "}
+                      Jam
+                    </td>
+
+                    <td className="py-4 px-6 max-w-xs">
+                      {item.activity || "-"}
+                    </td>
+
+                    <td className="py-4 px-6">{item.reason || "-"}</td>
+
                     <td className="py-4 px-6">
                       <span
                         className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                          item.status === "PRESENT"
+                          item.status === "HADIR"
                             ? "bg-green-100 text-green-700"
-                            : item.status === "LATE"
+                            : item.status === "TELAT"
                               ? "bg-yellow-100 text-yellow-700"
                               : "bg-red-100 text-red-700"
                         }`}
@@ -391,7 +420,7 @@ function Home() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="4" className="text-center py-10 text-gray-400">
+                  <td colSpan="7" className="text-center py-10 text-gray-400">
                     Belum ada riwayat absensi
                   </td>
                 </tr>

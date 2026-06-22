@@ -102,7 +102,12 @@ export class AttendanceService {
   // =========================
   // CHECK OUT
   // =========================
-  async checkOut(userId: number, photoOut?: string) {
+  async checkOut(
+    userId: number,
+    photoOut?: string,
+    activity?: string,
+    reason?: string,
+  ) {
     const now = new Date();
 
     const user = await this.prisma.user.findUnique({
@@ -130,11 +135,18 @@ export class AttendanceService {
       throw new BadRequestException('Sudah check out hari ini');
     }
 
+    // 🔥 WAJIB ISI KEGIATAN
+    if (!activity || activity.trim() === '') {
+      throw new BadRequestException('Kegiatan harian wajib diisi');
+    }
+
     const updated = await this.prisma.attendance.update({
       where: { id: attendance.id },
       data: {
         checkOut: now,
         photoOut,
+        activity,
+        reason,
       },
     });
 

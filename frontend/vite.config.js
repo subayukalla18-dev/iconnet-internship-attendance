@@ -4,6 +4,7 @@ import basicSsl from "@vitejs/plugin-basic-ssl";
 
 export default defineConfig({
   plugins: [react(), basicSsl()],
+
   server: {
     host: true,
     port: 5173,
@@ -11,10 +12,9 @@ export default defineConfig({
 
     proxy: {
       "/api": {
-        target: "http://192.168.1.93:3000",
+        target: "http://localhost:3000",
         changeOrigin: true,
         secure: false,
-        
         rewrite: (path) => path.replace(/^\/api/, ""),
       },
     },

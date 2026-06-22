@@ -236,7 +236,7 @@ function Dashboard() {
         {/* LEFT */}
         <div>
           <h1 className="text-3xl font-bold text-gray-800">
-            {getGreeting()}, Super Admin 👋
+            {getGreeting()}, Super Admin
           </h1>
 
           <p className="text-gray-500 mt-1">
