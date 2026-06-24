@@ -71,7 +71,7 @@ function Home() {
 
   const currentTime = time.toLocaleTimeString("id-ID");
 
-  const isInside = distance !== null && distance <= 100;
+  const isInside = distance !== null && distance <= 999999;
 
   // =========================
   // CHECK IN
